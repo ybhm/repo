@@ -1,0 +1,35 @@
+# NOTE: This file is valid YAML *and* valid Java .properties (EDC reads it via edc.fs.config).
+
+# Default web context (keep separate from CATALOG_QUERY)
+web.http.port: 8180
+web.http.path: /api
+
+# Federated Catalog Query API (context name is CATALOG_QUERY)
+web.http.catalog.port: 8181
+web.http.catalog.path: /api/catalog
+
+# Identity
+edc.participant.id: federated-catalog
+edc.connector.name: federated-catalog
+
+# Crawl cadence (fast for demo)
+edc.catalog.cache.execution.enabled: true
+edc.catalog.cache.execution.period.seconds: 5
+edc.catalog.cache.execution.delay.seconds: 0
+edc.catalog.cache.partition.num.crawlers: 2
+
+# Target node directory: SQL store using DEFAULT datasource name
+edc.sql.store.targetnodedirectory.datasource: default
+
+# H2 in-memory datasource
+# - MODE=PostgreSQL helps with portability; DB_CLOSE_DELAY=-1 keeps it alive while JVM runs
+# - INIT runs our seed SQL on startup
+#
+# NOTE: The seed SQL path is relative to the Federated Catalog process working directory.
+# Our start scripts `cd` into `runtime/federated-catalog/` before launching, so this resolves.
+edc.datasource.default.url: jdbc:h2:mem:fc;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;INIT=RUNSCRIPT FROM 'file:./config/fc-seed.sql'
+edc.datasource.default.user: sa
+edc.datasource.default.password: sa
+edc.datasource.default.driverClassName: org.h2.Driver
+
+

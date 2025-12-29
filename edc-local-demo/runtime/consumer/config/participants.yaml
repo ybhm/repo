@@ -1,0 +1,21 @@
+# Participants registry (YAML)
+#
+# Purpose:
+# - Define demo participants and their relevant endpoint URLs
+# - Consumer typically needs Provider + Federated Catalog endpoints
+#
+# NOTE: This file is not consumed by the current minimal Consumer runtime config yet.
+# It is kept as a shared registry for verification scripts and future configuration evolution.
+
+participants:
+  - id: "provider"
+    endpoints:
+      management: "http://localhost:9191/api/management"
+      control: "http://localhost:9192/api/control"
+      protocol: "http://localhost:9193/protocol"
+      dspWellKnown: "http://localhost:9193/protocol/.well-known/dspace-version"
+  - id: "fc"
+    endpoints:
+      catalogQuery: "http://localhost:8181/api/catalog/v1alpha/catalog/query"
+
+

@@ -1,0 +1,28 @@
+# Participants registry (YAML)
+#
+# Purpose:
+# - Define demo participants and their relevant endpoint URLs
+# - Shared conceptual structure across FC/Provider/Consumer
+#
+# NOTE: The current Federated Catalog runtime is seeded via `fc-seed.sql` (SQL target node directory),
+# so this file is not used at runtime yet. We keep it as a shared, human-readable registry for
+# other scripts/agents and future evolution.
+
+participants:
+  - id: "provider"
+    endpoints:
+      management: "http://localhost:9191/api/management"
+      control: "http://localhost:9192/api/control"
+      protocol: "http://localhost:9193/protocol"
+      dspWellKnown: "http://localhost:9193/protocol/.well-known/dspace-version"
+  - id: "consumer"
+    endpoints:
+      management: "http://localhost:9291/api/management"
+      control: "http://localhost:9292/api/control"
+      protocol: "http://localhost:9293/protocol"
+      dspWellKnown: "http://localhost:9293/protocol/.well-known/dspace-version"
+  - id: "federated-catalog"
+    endpoints:
+      catalogQuery: "http://localhost:8181/api/catalog/v1alpha/catalog/query"
+
+

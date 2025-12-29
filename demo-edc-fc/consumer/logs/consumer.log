@@ -1,0 +1,19 @@
+[0;32mINFO 2025-12-19T16:37:42.619617 Booting EDC runtime[0m
+[0;32mINFO 2025-12-19T16:37:42.72426 HTTPS enforcement it not enabled, please enable it in a production environment[0m
+[0;33mWARNING 2025-12-19T16:37:42.781909 The runtime is not configured with a participant context id. Using the participant id as the context id.[0m
+[0;33mWARNING 2025-12-19T16:37:42.784198 Config value: no setting found for 'edc.hostname', falling back to default value 'localhost'[0m
+[0;33mWARNING 2025-12-19T16:37:42.840586 No EncryptionService registered, a no-op implementation will be used[0m
+[0;33mWARNING 2025-12-19T16:37:42.840773 No TransactionContext registered, a no-op implementation will be used, not suitable for production environments[0m
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+[0;33mWARNING 2025-12-19T16:37:42.939919 Using the InMemoryVault is not suitable for production scenarios and should be replaced with an actual Vault![0m
+[0;33mWARNING 2025-12-19T16:37:42.98713 No TokenDecorator was registered. The 'scope' field of outgoing protocol messages will be empty[0m
+[0;33mWARNING 2025-12-19T16:37:42.99929 [Delegated API Authentication] No audience configured for delegated authentication, defaulting to the participantId[0m
+12月 19, 2025 4:37:43 下午 org.glassfish.jersey.internal.Errors logErrors
+警告: The following warnings have been detected: WARNING: The (sub)resource method getVersion in org.eclipse.edc.connector.api.management.version.v1.VersionApiController contains empty path annotation.
+
+[0;32mINFO 2025-12-19T16:37:43.305139 93 service extensions started[0m
+[0;32mINFO 2025-12-19T16:37:43.305494 Runtime 717a1de1-a403-4062-9a04-ab7db34a0b18 ready[0m
+[0;32mINFO 2025-12-22T19:56:48.146369 Shutdown complete[0m
+[0;32mINFO 2025-12-22T19:56:48.147705 Cleanup complete[0m

@@ -1,0 +1,19 @@
+# NOTE: This file is valid YAML *and* valid Java .properties (EDC reads it via edc.fs.config).
+web.http.management.port: 9291
+web.http.management.path: /api/management
+
+web.http.control.port: 9292
+web.http.control.path: /api/control
+
+web.http.protocol.port: 9293
+web.http.protocol.path: /protocol
+
+# Management API auth header: x-api-key
+web.api.auth.key: password
+
+# Connector identity
+edc.participant.id: consumer
+edc.connector.name: consumer-connector
+
+# DSP callback (must match protocol URL)
+edc.dsp.callback.address: http://localhost:9293/protocol
