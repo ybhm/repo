@@ -16,13 +16,24 @@ export default defineConfig({
    * - VITE_PROVIDER_DSP_URL
    * - VITE_PROVIDER_ID
    * - VITE_CONSUMER_ID
+   * - VITE_EDC_API_VERSION: 'v3' (default) or 'v4beta'
    */
   define: {
+    'import.meta.env.VITE_EDC_API_VERSION': JSON.stringify(process.env.VITE_EDC_API_VERSION ?? 'v3'),
     // By default, the dashboard talks to the *consumer* management API (it orchestrates catalog/negotiation/transfer).
     // For provider-side seeding, you can point specific calls at VITE_PROVIDER_MANAGEMENT_API_URL if/when implemented.
-    'import.meta.env.VITE_CONSUMER_MANAGEMENT_API_URL': JSON.stringify(process.env.VITE_CONSUMER_MANAGEMENT_API_URL ?? '/api/management/v3'),
-    'import.meta.env.VITE_PROVIDER_MANAGEMENT_API_URL': JSON.stringify(process.env.VITE_PROVIDER_MANAGEMENT_API_URL ?? '/api-provider/api/management/v3'),
-    'import.meta.env.VITE_MANAGEMENT_API_URL': JSON.stringify(process.env.VITE_MANAGEMENT_API_URL ?? (process.env.VITE_CONSUMER_MANAGEMENT_API_URL ?? '/api/management/v3')),
+    'import.meta.env.VITE_CONSUMER_MANAGEMENT_API_URL': JSON.stringify(
+      process.env.VITE_CONSUMER_MANAGEMENT_API_URL ??
+      `/api/management/${process.env.VITE_EDC_API_VERSION ?? 'v3'}`
+    ),
+    'import.meta.env.VITE_PROVIDER_MANAGEMENT_API_URL': JSON.stringify(
+      process.env.VITE_PROVIDER_MANAGEMENT_API_URL ??
+      `/api-provider/api/management/${process.env.VITE_EDC_API_VERSION ?? 'v3'}`
+    ),
+    'import.meta.env.VITE_MANAGEMENT_API_URL': JSON.stringify(
+      process.env.VITE_MANAGEMENT_API_URL ??
+      (process.env.VITE_CONSUMER_MANAGEMENT_API_URL ?? `/api/management/${process.env.VITE_EDC_API_VERSION ?? 'v3'}`)
+    ),
     'import.meta.env.VITE_CATALOG_API_URL': JSON.stringify(process.env.VITE_CATALOG_API_URL ?? '/api/catalog/v1alpha'),
     'import.meta.env.VITE_PROVIDER_DSP_URL': JSON.stringify(process.env.VITE_PROVIDER_DSP_URL ?? 'http://localhost:9193/protocol/2025-1'),
     'import.meta.env.VITE_PROVIDER_ID': JSON.stringify(process.env.VITE_PROVIDER_ID ?? 'provider'),

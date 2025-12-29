@@ -1,19 +1,21 @@
-[0;32mINFO 2025-12-24T15:40:32.457596 Booting EDC runtime[0m
-[0;32mINFO 2025-12-24T15:40:32.582739 HTTPS enforcement it not enabled, please enable it in a production environment[0m
-[0;33mWARNING 2025-12-24T15:40:32.706453 The runtime is not configured with a participant context id. Using the participant id as the context id.[0m
-[0;33mWARNING 2025-12-24T15:40:32.710675 Config value: no setting found for 'edc.hostname', falling back to default value 'localhost'[0m
-[0;33mWARNING 2025-12-24T15:40:32.784808 No EncryptionService registered, a no-op implementation will be used[0m
-[0;33mWARNING 2025-12-24T15:40:32.854829 An execution period of 5 seconds is very low (threshold = 10). This might result in the work queue to be ever growing. A longer execution period or more crawler threads (currently using 2) should be considered.[0m
+[0;32mINFO 2025-12-29T18:11:30.538559 Booting EDC runtime[0m
+[0;32mINFO 2025-12-29T18:11:30.639642 HTTPS enforcement it not enabled, please enable it in a production environment[0m
+[0;33mWARNING 2025-12-29T18:11:30.697394 The runtime is not configured with a participant context id. Using the participant id as the context id.[0m
+[0;33mWARNING 2025-12-29T18:11:30.699618 Config value: no setting found for 'edc.hostname', falling back to default value 'localhost'[0m
+[0;33mWARNING 2025-12-29T18:11:30.754888 No EncryptionService registered, a no-op implementation will be used[0m
+[0;33mWARNING 2025-12-29T18:11:30.79185 An execution period of 5 seconds is very low (threshold = 10). This might result in the work queue to be ever growing. A longer execution period or more crawler threads (currently using 2) should be considered.[0m
 SLF4J(W): No SLF4J providers were found.
 SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
-[0;33mWARNING 2025-12-24T15:40:32.974402 Using the InMemoryVault is not suitable for production scenarios and should be replaced with an actual Vault![0m
-[0;33mWARNING 2025-12-24T15:40:33.006077 No TokenDecorator was registered. The 'scope' field of outgoing protocol messages will be empty[0m
-[0;33mWARNING 2025-12-24T15:40:33.017115 Datasource configuration value 'edc.datasource.default.url' not found in vault, will fall back to Config. Please consider putting datasource configuration into the vault.[0m
-[0;33mWARNING 2025-12-24T15:40:33.017355 Datasource configuration value 'edc.datasource.default.user' not found in vault, will fall back to Config. Please consider putting datasource configuration into the vault.[0m
-[0;33mWARNING 2025-12-24T15:40:33.017429 Datasource configuration value 'edc.datasource.default.password' not found in vault, will fall back to Config. Please consider putting datasource configuration into the vault.[0m
-12月 24, 2025 3:40:33 下午 org.glassfish.jersey.internal.Errors logErrors
+[0;33mWARNING 2025-12-29T18:11:30.85359 Using the InMemoryVault is not suitable for production scenarios and should be replaced with an actual Vault![0m
+[0;33mWARNING 2025-12-29T18:11:30.879124 No TokenDecorator was registered. The 'scope' field of outgoing protocol messages will be empty[0m
+[0;33mWARNING 2025-12-29T18:11:30.891718 Datasource configuration value 'edc.datasource.default.url' not found in vault, will fall back to Config. Please consider putting datasource configuration into the vault.[0m
+[0;33mWARNING 2025-12-29T18:11:30.891889 Datasource configuration value 'edc.datasource.default.user' not found in vault, will fall back to Config. Please consider putting datasource configuration into the vault.[0m
+[0;33mWARNING 2025-12-29T18:11:30.891955 Datasource configuration value 'edc.datasource.default.password' not found in vault, will fall back to Config. Please consider putting datasource configuration into the vault.[0m
+12月 29, 2025 6:11:31 下午 org.glassfish.jersey.internal.Errors logErrors
 警告: The following warnings have been detected: WARNING: The (sub)resource method getVersion in org.eclipse.edc.connector.api.management.version.v1.VersionApiController contains empty path annotation.
 
-[0;32mINFO 2025-12-24T15:40:33.437605 74 service extensions started[0m
-[0;32mINFO 2025-12-24T15:40:33.441694 Runtime 051060a0-6997-4822-af92-22bb12460f49 ready[0m
+[0;32mINFO 2025-12-29T18:11:31.160904 74 service extensions started[0m
+[0;32mINFO 2025-12-29T18:11:31.161269 Runtime 86989f68-908d-4a50-97f6-f72b5ce7c985 ready[0m
+[0;32mINFO 2025-12-29T18:17:35.5241 Shutdown complete[0m
+[0;32mINFO 2025-12-29T18:17:35.524989 Cleanup complete[0m

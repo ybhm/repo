@@ -195,6 +195,36 @@ These are **not consumed by EDC runtimes**; they exist for demo/mapping purposes
 - Provider config uses JDBC `currentSchema=provider`
 - Consumer config uses JDBC `currentSchema=consumer`
 
+#### Platform governance/audit schema (neutral platform persistence)
+In addition to EDC control-plane schemas, the demo includes a **platform governance/audit schema** that models the “neutral platform” optimizations:
+- **Schema**: `platform` (in `demoDB_EDC`)
+- **Design constraint**: stores only **hashes + minimal identifiers** (no raw data and no full transaction payloads)
+- **Core tables**
+  - `platform.participant_directory`: platform directory view (participant ID, connector DID, DSP URL)
+  - `platform.catalog_anchor`: catalog payload hashes + provenance metadata snapshot
+  - `platform.transaction_summary`: provider/consumer summaries (hashes + minimal identifiers)
+  - `platform.transaction_record`: platform-verified facts (VERIFIED/MISMATCH)
+  - `platform.compliance_proof`: connector-issued compliance log hashes (no raw logs stored)
+  - `platform.audit_anchor_chain`: append-only hash chain (blockchain-style audit anchor, off-chain)
+
+#### Governance/audit scripts (how to run)
+All scripts are intentionally **HTTP/DB only** and keep the platform **out of data transfer**:
+- **Init platform audit schema**
+  - `edc-local-demo/scripts/db/init-platform-audit-schema.sh`
+- **Seed platform participant directory (DID + DSP URL)**
+  - `edc-local-demo/scripts/audit/platform-sync-directory.sh`
+- **Catalog anchoring (logical centralization + verifiable source)**
+  - `edc-local-demo/scripts/audit/platform-record-catalog.sh`
+  - Writes: `platform.catalog_anchor` + `platform.audit_anchor_chain`
+  - Optional ledger file: `edc-local-demo/runtime/platform/data/audit-ledger.ndjson`
+- **Three-party consensus transaction recording**
+  - Connector-side summary (simulated): `edc-local-demo/scripts/audit/connector-generate-transaction-summary.sh`
+  - Platform verify+record: `edc-local-demo/scripts/audit/platform-verify-transaction-summaries.sh`
+  - Writes: `platform.transaction_summary`, `platform.transaction_record`, and audit anchors
+- **Policy compliance proof mechanism**
+  - `edc-local-demo/scripts/audit/platform-anchor-compliance.sh <participant> <transferprocess_id> <log_file>`
+  - Writes: `platform.compliance_proof` + audit anchors
+
 ---
 
 ### 6) Data Flow & Interaction

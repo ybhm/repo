@@ -44,6 +44,14 @@ FC_JAR="${FC_JAR:-$LEGACY_DEMO_ROOT/federated-catalog/lib/fc-mocked.jar}"
 FC_MAIN_CLASS="${FC_MAIN_CLASS:-org.eclipse.edc.boot.system.runtime.BaseRuntime}"
 FC_CP_GLOB="${FC_CP_GLOB:-$LEGACY_DEMO_ROOT/federated-catalog/lib/*}"
 
+# Optional: PostgreSQL JDBC driver for Federated Catalog (needed if FC is configured with Postgres datasource).
+# We default to a common Gradle cache location if present; override as needed.
+FC_PG_JDBC_JAR_DEFAULT="/Users/wanghaobo/.gradle/caches/modules-2/files-2.1/org.postgresql/postgresql/42.7.8/81b840fbfe0a6c0b7aa14c6bd4856108d36ed780/postgresql-42.7.8.jar"
+FC_PG_JDBC_JAR="${FC_PG_JDBC_JAR:-$FC_PG_JDBC_JAR_DEFAULT}"
+if [[ ! -f "$FC_PG_JDBC_JAR" ]]; then
+  FC_PG_JDBC_JAR=""
+fi
+
 # PID + logs
 PID_FC="${PID_FC:-$RUNTIME_FC/data/fc.pid}"
 PID_PROVIDER="${PID_PROVIDER:-$RUNTIME_PROVIDER/data/provider.pid}"

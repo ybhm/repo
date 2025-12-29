@@ -21,6 +21,9 @@ fi
 
 # Default: start as BaseRuntime with classpath glob (common for FC setups).
 CP="$FC_JAR:$FC_CP_GLOB"
+if [[ -n "${FC_PG_JDBC_JAR:-}" ]]; then
+  CP="$CP:$FC_PG_JDBC_JAR"
+fi
 
 (
   cd "$RUNTIME_FC"

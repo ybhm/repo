@@ -21,15 +21,13 @@ edc.catalog.cache.partition.num.crawlers: 2
 # Target node directory: SQL store using DEFAULT datasource name
 edc.sql.store.targetnodedirectory.datasource: default
 
-# H2 in-memory datasource
-# - MODE=PostgreSQL helps with portability; DB_CLOSE_DELAY=-1 keeps it alive while JVM runs
-# - INIT runs our seed SQL on startup
+# --- Postgres datasource (persist FC state in demoDB_EDC schema=fc) ---
 #
-# NOTE: The seed SQL path is relative to the Federated Catalog process working directory.
-# Our start scripts `cd` into `runtime/federated-catalog/` before launching, so this resolves.
-edc.datasource.default.url: jdbc:h2:mem:fc;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;INIT=RUNSCRIPT FROM 'file:./config/fc-seed.sql'
-edc.datasource.default.user: sa
-edc.datasource.default.password: sa
-edc.datasource.default.driverClassName: org.h2.Driver
+# NOTE: Federated Catalog needs the PostgreSQL JDBC driver on its classpath.
+# The start script adds it automatically if `FC_PG_JDBC_JAR` is configured.
+edc.datasource.default.url: jdbc:postgresql://localhost:5432/demoDB_EDC?currentSchema=fc
+edc.datasource.default.user: wanghaobo
+edc.datasource.default.password: 123456
+edc.datasource.default.driverClassName: org.postgresql.Driver
 
 
